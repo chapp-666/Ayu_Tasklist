@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>阿瑜的堕落之路 · 2026 </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        :root {
+            --bg-page: #F5F7FA;          
+            --bg-card: #FFFFFF;            
+            --bg-subtle: #F8FAFC;          
+            --border-light: #EDF2F7;       
+            --text-primary: #1E293B;       
+            --text-secondary: #64748B;     
+            --text-aux: #94A3B8;           
+            --accent-orange: #FF5E00;       
+            --accent-orange-light: #FFF1E6; 
+            --accent-purple: #5E5CE6;       
+            --accent-green-soft: #E6F7E6;   
+            --accent-green-text: #2E7D32;    
+            --accent-red-soft: #FFECEC;      
+            --accent-red-text: #B71C1C;      
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.02), 0 2px 4px rgba(0,0,0,0.02);
+            --shadow-md: 0 12px 24px -8px rgba(0,0,0,0.08);
+            --shadow-lg: 0 24px 48px -12px rgba(0,0,0,0.12);
+
+            --radius-card: 32px;
+            --radius-btn: 48px;
+            --radius-element: 24px;
+            --radius-cell: 16px;
+
+            --fs-title: 1.5rem;   
+            --fs-core: 1.375rem;   
+            --fs-ui: 0.9375rem;   
+            --fs-small: 0.8125rem;
+            
+            --anim-fast: 0.2s;
+            --anim-base: 0.3s;
+            --anim-slow: 0.5s;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            color: var(--text-primary);
+            font-size: var(--fs-ui);
+        }
+
+        .numeric {
+            font-family: 'SF Mono', 'JetBrains Mono', 'Inter', monospace;
+            letter-spacing: -0.5px;
+        }
+
+        .phone-frame {
+            width: 100%;
+            max-width: 390px;
+            background-color: var(--bg-card);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            height: 780px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: all var(--anim-fast) ease;
+        }
+
+        .main-view, .game-view {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            padding: 28px 22px;
+        }
+        .game-view { display: none; padding: 22px 18px; }
+
+        .title-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding-bottom: 30px;
+            text-align: center;
+            align-items: center;
+        }
+        .main-title {
+            font-size: clamp(2.2rem, 7vw, 2.8rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+            line-height: 1.1;
+            margin-bottom: 12px; 
+        }
+        .sub-title {
+            font-size: 1.2rem;         
+            font-weight: 420;
+            color: var(--text-secondary);
+            border-bottom: 2px solid var(--accent-orange);
+            padding-bottom: 6px;
+            display: inline-block;
+            margin: 0 auto;
+            text-align: center;
+            letter-spacing: 0.3px;
+            line-height: 1.4;
+        }
+
+        .mode-area {
+            flex: 5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 16px;
+            padding: 16px 14px;
+            background-color: var(--bg-subtle);
+            border-radius: var(--radius-element);
+            margin: 8px 0 12px;
+            box-shadow: var(--shadow-sm);
+        }
+        .section-title {
+            font-size: var(--fs-small);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent-purple);
+            margin-bottom: 4px;
+            padding-left: 4px;
+        }
+        .mode-cards { display: flex; flex-direction: column; gap: 10px; }
+        .mode-item {
+            background-color: var(--bg-card);
+            padding: 16px 20px;
+            border-radius: var(--radius-element);
+            transition: all var(--anim-fast) ease;
+            display: flex;
+            align-items: center;
+            font-weight: 560;
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border: none;
+            box-shadow: var(--shadow-sm);
+        }
+        .mode-item i {
+            margin-right: 12px;
+            font-size: 1.4rem;
+            color: var(--accent-purple);
+            width: 28px;
+            text-align: center;
+        }
+        .mode-item.selected {
+            box-shadow: var(--shadow-md), 0 0 0 2px var(--accent-orange);
+            transform: translateY(-2px);
+            color: var(--accent-orange);
+        }
+        .mode-item.disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+
+        .start-btn {
+            background-color: var(--accent-orange);
+            border: none;
+            padding: 16px;
+            font-size: 1.3rem;
+            font-weight: 620;
+            color: white;
+            box-shadow: var(--shadow-md);
+            transition: all var(--anim-fast) ease;
+            cursor: pointer;
+            text-align: center;
+            margin-top: 8px;
+            border-radius: var(--radius-btn);
+            letter-spacing: -0.2px;
+        }
+        .start-btn:active { transform: scale(0.98); background-color: #e65a3a; }
+
+        .other-area {
+            flex: 0.6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-light);
+            padding: 16px 0 0;
+            margin-top: 12px;
+            gap: 8px;
+        }
+        .tiny-btn {
+            background: transparent;
+            border: none;
+            padding: 8px 0;
+            font-size: var(--fs-small);
+            font-weight: 450;
+            color: var(--text-aux);
+            transition: all var(--anim-fast) ease;
+            cursor: pointer;
+            border-radius: 0;
+            white-space: nowrap;
+            flex: 1;
+            text-align: center;
+            border-bottom: 1.5px solid transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+        .tiny-btn i {
+            font-size: 0.9rem;
+            color: var(--accent-purple);
+        }
+        .tiny-btn:active { color: var(--text-primary); border-bottom-color: var(--accent-orange); }
+
+        .game-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .header-left { display: flex; align-items: center; gap: 12px; }
+        .back-arrow {
+            background: var(--bg-subtle);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 44px;
+            font-size: 1.8rem;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all var(--anim-fast) ease;
+            box-shadow: var(--shadow-sm);
+        }
+        .back-arrow:active { background: #eaeef5; transform: scale(0.94); }
+        .mode-badge {
+            background: var(--bg-subtle);
+            padding: 8px 18px;
+            font-weight: 540;
+            border-radius: 40px;
+            color: var(--text-primary);
+            font-size: var(--fs-ui);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-subtle);
+            padding: 10px 12px;
+            border-radius: 48px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+            gap: 6px;
+        }
+        .stat-item {
+            flex: 1;
+            text-align: center;
+            background: white;
+            padding: 8px 0;
+            border-radius: 40px;
+            font-size: var(--fs-small);
+            font-weight: 500;
+            box-shadow: var(--shadow-sm);
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+        .stat-item span {
+            font-weight: 700;
+            margin-left: 4px;
+            font-size: calc(var(--fs-core) * 0.9); 
+        }
+        .stat-item.round span { color: var(--accent-purple); }      
+        .stat-item.score span { color: var(--accent-orange); }     
+        .stat-item.time span { color: var(--accent-purple); }     
+
+        .grid-7x7 {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            background-color: var(--bg-subtle);
+            border-radius: 28px;
+            padding: 20px 18px;
+            margin: 8px 0 12px;
+            box-shadow: var(--shadow-sm);
+        }
+        .cell {
+            aspect-ratio: 1/1;
+            background: var(--bg-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 520;
+            color: var(--text-secondary);
+            border-radius: var(--radius-cell);
+            border: none;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--anim-fast) ease;
+            position: relative;
+        }
+        .cell.completed {
+            background: var(--accent-green-soft);
+            color: var(--accent-green-text);
+            font-weight: 560;
+            animation: glow-green var(--anim-base) ease, bounce var(--anim-fast) ease;  
+        }
+        @keyframes glow-green {
+            0% { box-shadow: 0 0 0 0 #34C759; }
+            50% { box-shadow: 0 0 12px 4px #34C759; }
+            100% { box-shadow: 0 0 0 0 #34C759; }
+        }
+        @keyframes bounce {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+        .cell.completed::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            font-size: 0.6rem;
+            color: var(--accent-green-text);
+            opacity: 0.8;
+        }
+        .cell.punished {
+            background: var(--accent-red-soft);
+            color: var(--accent-red-text);
+            font-weight: 560;
+            animation: glow-red var(--anim-slow) infinite alternate;  
+        }
+        @keyframes glow-red {
+            0% { box-shadow: 0 0 2px 0 #B71C1C; background: #FFECEC; }
+            100% { box-shadow: 0 0 12px 4px #B71C1C; background: #FFD9D9; }
+        }
+        .cell.punished::after {
+            content: '\f00d';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            font-size: 0.6rem;
+            color: var(--accent-red-text);
+            opacity: 0.8;
+        }
+        .cell.diagonal-highlight {
+            box-shadow: 0 0 0 2px var(--accent-purple);
+        }
+        .cell.active-lottery {
+            background: var(--accent-orange);
+            color: white;
+            transform: scale(1.02);
+            box-shadow: var(--shadow-md);
+        }
+        .cell.celebrate {
+            animation: winFlash var(--anim-slow) ease 2;
+        }
+        @keyframes winFlash {
+            0% { background: white; color: var(--accent-orange); }
+            50% { background: var(--accent-orange); color: white; transform: scale(1.05); }
+            100% { background: var(--accent-green-soft); color: var(--accent-green-text); }
+        }
+
+        .game-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 8px 0 8px;
+            padding: 8px 0;
+        }
+        .game-btn {
+            background: white;
+            border: 0.5px solid var(--border-light);
+            padding: 12px 16px;
+            font-weight: 520;
+            color: var(--text-primary);
+            flex: 1 0 auto;
+            transition: all var(--anim-fast) ease;
+            cursor: pointer;
+            font-size: var(--fs-ui);
+            border-radius: 40px;
+            box-shadow: var(--shadow-sm);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .game-btn i {
+            font-size: 1rem;
+            color: var(--accent-purple);
+        }
+        .game-btn.primary {
+            background: var(--accent-orange);
+            color: white;
+            border: none;
+            box-shadow: var(--shadow-md);
+        }
+        .game-btn.primary i {
+            color: white;
+        }
+        .game-btn.secondary {
+            background: white;
+            color: var(--text-secondary);
+            border: 0.5px solid var(--border-light);
+        }
+        .game-btn:active { background: #f2f2f5; transform: scale(0.97); }
+        .game-btn.primary:active { background: #e65a3a; }
+
+        .back-home { display: none; }
+
+        .sound-select-btn {
+            background: white;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 44px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--anim-fast) ease;
+            color: var(--text-secondary);
+        }
+        .sound-select-btn i {
+            font-size: 1.4rem;
+            color: var(--accent-purple);
+        }
+        .sound-select-btn:active { background: #eaeef5; transform: scale(0.94); }
+
+        .modal-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.2);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            backdrop-filter: blur(20px) saturate(200%);
+        }
+        .modal-container {
+            background: rgba(255,255,255,0.9);
+            width: 90%;
+            max-height: 80%;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            border-radius: 44px;
+            animation: modalFade var(--anim-base) cubic-bezier(0.2,0,0,1);
+            border: 0.5px solid rgba(255,255,255,0.6);
+            backdrop-filter: blur(8px);
+        }
+        @keyframes modalFade {
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-primary);
+            font-weight: 620;
+            padding: 24px 28px 12px;
+            font-size: 1.3rem;
+        }
+        .close-modal {
+            font-size: 32px;
+            line-height: 1;
+            cursor: pointer;
+            color: var(--text-aux);
+            transition: all var(--anim-fast) ease;
+        }
+        .close-modal:hover { color: var(--text-primary); }
+        .task-text {
+            background: white;
+            padding: 28px;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            border-radius: 28px;
+            margin: 0 20px 20px;
+            line-height: 1.6;       
+            box-shadow: var(--shadow-sm);
+            border: none;
+            font-weight: 480;
+        }
+        .metronome-combined {
+            background: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            border-radius: 32px;
+            margin: 0 16px 20px;
+            box-shadow: var(--shadow-sm);
+            border: none;
+        }
+        .combined-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 0 4px; 
+        }
+        .timer-large { 
+            font-size: 2.4rem;
+            font-weight: 300;
+            font-family: 'SF Mono', 'JetBrains Mono', monospace; 
+            color: var(--accent-purple);
+            line-height: 1; 
+            letter-spacing: -1px; 
+        }
+        .bpm-large { 
+            font-size: 2rem; 
+            font-weight: 460; 
+            color: var(--text-aux); 
+            font-family: 'SF Mono', 'JetBrains Mono', monospace;
+        }
+        .wave-visualizer {
+            height: 48px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 6px;
+            background: var(--bg-subtle);
+            padding: 8px 10px;
+            border-radius: 60px;
+        }
+        .wave-bar { 
+            width: 8px; 
+            background: var(--accent-purple); 
+            transition: height var(--anim-fast) ease; 
+            border-radius: 10px; 
+            opacity: 0.6;
+        }
+        .beat-fill-pro {
+            height: 6px;
+            width: 100%;
+            background: var(--bg-subtle);
+            overflow: hidden;
+            border-radius: 20px;
+        }
+        .beat-fill-inner { 
+            height: 100%; 
+            width: 0%; 
+            background: linear-gradient(90deg, var(--accent-orange), var(--accent-purple));
+            transition: width linear; 
+            border-radius: 20px; 
+        }
+        .ripple-container { position: relative; height: 0; }
+        .pulse-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(94,92,230,0.25) 0%, rgba(94,92,230,0) 70%);
+            animation: ripple var(--anim-slow) ease-out forwards;
+            pointer-events: none;
+            width: 0; height: 0;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        @keyframes ripple {
+            0% { width: 0; height: 0; opacity: 0.4; }
+            100% { width: 200px; height: 200px; opacity: 0; }
+        }
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            padding: 8px 20px 28px;
+        }
+        .modal-btn {
+            flex: 1;
+            background: white;
+            border: 0.5px solid var(--border-light);
+            padding: 16px 0;
+            font-weight: 560;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 1rem;
+            border-radius: 60px;
+            transition: all var(--anim-fast) ease;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .modal-btn i {
+            font-size: 1.1rem;
+        }
+        .modal-btn:active { background: var(--bg-subtle); transform: scale(0.97); }
+        .modal-btn.danger { background: var(--accent-red-soft); color: var(--accent-red-text); border: none; }
+        .modal-btn.success { background: var(--accent-green-soft); color: var(--accent-green-text); border: none; }
+
+        .ticket-style {
+            background: white;
+            padding: 24px 20px;
+            font-size: 1rem;
+            border-radius: 28px;
+            box-shadow: var(--shadow-sm);
+            margin: 8px 0;
+            border: none;
+            animation: ticketPop var(--anim-base) ease;
+        }
+        @keyframes ticketPop {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .ticket-style p { margin: 12px 0; display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border-light); padding-bottom: 8px; color: var(--text-secondary);}
+        .ticket-style p span:first-child { color: var(--text-primary); font-weight: 480; }
+        .ticket-style .stamp {
+            font-size: 0.7rem;
+            color: var(--accent-purple);
+            text-align: right;
+            margin-top: 16px;
+            border-top: 1.5px solid var(--accent-purple);
+            padding-top: 10px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-content { 
+            padding: 16px 24px; 
+            color: var(--text-secondary); 
+            line-height: 1.6; 
+            background: white; 
+            border-radius: 24px; 
+            margin: 0 16px 16px; 
+            border: none;
+            font-size: var(--fs-ui);
+        }
+        .modal-content ul { padding-left: 20px; }
+        .modal-content li { margin: 8px 0; }
+
+        .loader-overlay { background: rgba(255,255,255,0.75); backdrop-filter: blur(20px); display: none; flex-direction: column; gap: 16px; }
+        .loader {
+            width: 48px; height: 48px;
+            border: 3px solid var(--border-light);
+            border-top-color: var(--accent-orange);
+            border-radius: 50%;
+            animation: spin 0.7s infinite cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .progress-bar { width: 200px; height: 4px; background: var(--bg-subtle); border-radius: 20px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 0%; background: var(--accent-purple); }
+
+        .tg-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 14px 22px;
+            border-radius: 60px;
+            margin: 6px 2px;
+            border: 0.5px solid var(--border-light);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all var(--anim-fast) ease;
+            box-shadow: var(--shadow-sm);
+            width: 100%;
+        }
+        .tg-link i { font-size: 1.6rem; color: var(--accent-purple); }
+        .tg-link:active { background: var(--bg-subtle); }
+
+        button:focus-visible { outline: 2px solid var(--accent-orange); outline-offset: 2px; }
+        .lib-selector { display: flex; flex-direction: column; gap: 12px; padding: 8px 0; }
+        .lib-btn { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 40px; padding: 16px; font-size: 1.2rem; font-weight: 500; cursor: pointer; transition: all var(--anim-fast); display: flex; justify-content: space-between; align-items: center; }
+        .lib-btn:active { background: var(--accent-orange-light); border-color: var(--accent-orange); }
+        .lib-btn small { font-size: 0.9rem; opacity: 0.7; }
+    </style>
+</head>
+<body>
+<div class="phone-frame" id="app" role="main">
+    <div class="main-view" id="mainView">
+        <div class="title-area">
+            <div class="main-title">阿瑜的堕落之路</div>
+            <div class="sub-title">@Azapp</div>   
+        </div>
+        <div class="mode-area">
+            <div class="section-title"><i class="fas fa-bolt" style="margin-right:6px;"></i> 选择挑战模式</div>
+            <div class="mode-cards" id="modeList">
+                <div class="mode-item selected" data-mode="standard"><i class="fas fa-fire"></i> 标准模式</div>
+                <div class="mode-item" data-mode="endless"><i class="fas fa-infinity"></i> 无尽挑战</div>
+                <div class="mode-item" data-mode="special"><i class="fas fa-bolt"></i> 特殊模式(暂未开发)</div>
+            </div>
+            <div class="start-btn" id="startGameBtn"><i class="fas fa-play" style="margin-right:8px;"></i> 开始游戏</div>
+        </div>
+        <div class="other-area">
+            <div class="tiny-btn" id="gameRulesBtn" aria-label="游戏说明"><i class="fas fa-book"></i> 说明</div>
+            <div class="tiny-btn" id="feedbackBtn" aria-label="反馈"><i class="fas fa-comment"></i> 反馈</div>
+            <div class="tiny-btn" id="resetGameBtn" aria-label="重置进度"><i class="fas fa-undo-alt"></i> 重置</div>
+            <div class="tiny-btn" id="changelogBtn" aria-label="更新公告"><i class="fas fa-bullhorn"></i> 公告</div>
+        </div>
+    </div>
+
+    <div class="game-view" id="gameView">
+        <div class="game-header">
+            <div class="header-left">
+                <button class="back-arrow" id="backArrowBtn" aria-label="返回主菜单"><i class="fas fa-arrow-left"></i></button>
+                <div class="mode-badge" id="gameModeLabel">标准模式</div>
+            </div>
+            <button class="sound-select-btn" id="soundSelectBtn" aria-label="选择音色"><i class="fas fa-music"></i></button>
+        </div>
+
+        <div class="stats-row" id="statsRow" style="display: none;">
+            <div class="stat-item round" id="statRound"><i class="fas fa-redo-alt" style="margin-right:2px;"></i> 轮次 <span class="numeric round-value">1</span></div>
+            <div class="stat-item score" id="statScore"><i class="fas fa-star" style="margin-right:2px;"></i> 积分 <span class="numeric score-value">0</span></div>
+            <div class="stat-item time" id="statTime"><i class="fas fa-hourglass-half" style="margin-right:2px;"></i> 剩余 <span class="numeric time-value">3:00:00</span></div>
+        </div>
+
+        <div class="grid-7x7" id="gridContainer" role="grid" aria-label="游戏网格"></div>
+        <div class="game-buttons">
+            <button class="game-btn primary" id="randomStartBtn" aria-label="随机抽取任务"><i class="fas fa-dice"></i> 随机抽取</button>
+            <button class="game-btn secondary" id="saveProgressBtn" aria-label="保存进度"><i class="fas fa-save"></i> 保存</button>
+            <button class="game-btn secondary" id="continueTaskBtn" aria-label="继续上次任务"><i class="fas fa-play-circle"></i> 继续</button>
+            <button class="game-btn secondary" id="endChallengeBtn" style="display: none;" aria-label="结束挑战"><i class="fas fa-stop-circle"></i> 结束</button>
+        </div>
+        <button class="game-btn back-home" id="backHomeBtn"><i class="fas fa-arrow-left"></i> 主菜单</button>
+    </div>
+
+    <div class="modal-overlay" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="modalTaskTitle">
+        <div class="modal-container">
+            <div class="modal-header">
+                <span id="modalTaskTitle"><i class="fas fa-tasks" style="margin-right:8px;"></i> Azapp为你布置任务</span>
+                <span class="close-modal" id="closeModalBtn" aria-label="关闭弹窗">✕</span>
+            </div>
+            <div class="task-text" id="modalTaskDesc"></div>
+            <div class="metronome-combined">
+                <div class="combined-header">
+                    <span class="timer-large numeric" id="combinedTimer">00:00</span>
+                    <span class="bpm-large numeric" id="combinedBPM">120</span>
+                </div>
+                <div class="wave-visualizer" id="waveVisualizer">
+                    <div class="wave-bar" style="height:20%"></div><div class="wave-bar" style="height:40%"></div><div class="wave-bar" style="height:60%"></div><div class="wave-bar" style="height:80%"></div><div class="wave-bar" style="height:100%"></div><div class="wave-bar" style="height:80%"></div><div class="wave-bar" style="height:60%"></div><div class="wave-bar" style="height:40%"></div><div class="wave-bar" style="height:20%"></div>
+                </div>
+                <div class="beat-fill-pro">
+                    <div class="beat-fill-inner" id="beatFillInner"></div>
+                </div>
+                <div class="ripple-container" id="rippleContainer"></div>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" id="actionPrimaryBtn"><i class="fas fa-play"></i> 开始执行</button>
+                <button class="modal-btn danger" id="actionPunishBtn"><i class="fas fa-skull"></i> 骚狗放弃</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+        <div class="modal-container">
+            <div class="modal-header">
+                <span id="infoModalTitle"><i class="fas fa-info-circle" style="margin-right:8px;"></i> 信息</span>
+                <span class="close-modal" id="closeInfoBtn">✕</span>
+            </div>
+            <div class="modal-content" id="infoModalContent"></div>
+            <div class="modal-actions">
+                <button class="modal-btn" id="infoConfirmBtn">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+        <div class="modal-container">
+            <div class="modal-header">
+                <span id="confirmModalTitle"><i class="fas fa-question-circle" style="margin-right:8px;"></i> 确认</span>
+                <span class="close-modal" id="closeConfirmBtn">✕</span>
+            </div>
+            <div class="modal-content" id="confirmModalContent"></div>
+            <div class="modal-actions">
+                <button class="modal-btn" id="confirmCancelBtn"><i class="fas fa-times"></i> 取消</button>
+                <button class="modal-btn success" id="confirmOkBtn"><i class="fas fa-check"></i> 确定</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="summaryModal" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+        <div class="modal-container">
+            <div class="modal-header">
+                <span id="summaryTitle"><i class="fas fa-flag-checkered" style="margin-right:8px;"></i> 游戏结算</span>
+                <span class="close-modal" id="closeSummaryBtn">✕</span>
+            </div>
+            <div class="modal-content" id="summaryContent" style="padding: 8px 16px;"></div>
+            <div class="modal-actions">
+                <button class="modal-btn" id="summaryConfirm"><i class="fas fa-check"></i> 确定</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay loader-overlay" id="loaderOverlay">
+        <div class="loader"></div>
+        <div id="loaderText">准备任务空间...</div>
+        <div class="progress-bar"><div class="progress-fill" id="loadProgress"></div></div>
+    </div>
+</div>
+
+<script>
+(function() {
+    const Utils = {
+        formatTime(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2,'0');
+            const s = (sec % 60).toString().padStart(2,'0');
+            return `${m}:${s}`;
+        },
+        formatHHMMSS(sec) {
+            const h = Math.floor(sec / 3600).toString().padStart(2,'0');
+            const m = Math.floor((sec % 3600) / 60).toString().padStart(2,'0');
+            const s = (sec % 60).toString().padStart(2,'0');
+            return `${h}:${m}:${s}`;
+        },
+        computeChecksum(data) {
+            const str = JSON.stringify(data);
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = ((hash << 5) - hash) + str.charCodeAt(i);
+                hash |= 0;
+            }
+            return hash.toString(16);
+        },
+        encrypt(data) {
+            try {
+                data._checksum = Utils.computeChecksum(data);
+                const str = JSON.stringify(data);
+                const buf = new TextEncoder().encode(str);
+                for (let i = 0; i < buf.length; i++) buf[i] ^= 0x55;
+                return btoa(String.fromCharCode(...buf));
+            } catch { return ''; }
+        },
+        decrypt(encoded) {
+            try {
+                const binary = atob(encoded);
+                const buf = new Uint8Array(binary.length);
+                for (let i = 0; i < binary.length; i++) buf[i] = binary.charCodeAt(i) ^ 0x55;
+                const str = new TextDecoder().decode(buf);
+                const data = JSON.parse(str);
+                const checksum = data._checksum;
+                delete data._checksum;
+                if (checksum !== Utils.computeChecksum(data)) {
+                    console.warn('存储校验失败，可能被篡改');
+                    return null;
+                }
+                return data;
+            } catch { return null; }
+        },
+        debounce(fn, delay) {
+            let timer;
+            return (...args) => {
+                clearTimeout(timer);
+                timer = setTimeout(() => fn(...args), delay);
+            };
+        },
+        shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        },
+        ensurePoolSize(pool, size = 49) {
+            if (!pool || pool.length === 0) return [];
+            if (pool.length >= size) return pool.slice(0, size);
+            let result = [];
+            while (result.length < size) {
+                result = result.concat(pool);
+            }
+            return result.slice(0, size);
+        }
+    };
+
+    // ---------- 基础任务池 (50条) ----------
+    const TASK_POOL = [ 
+        { time: 120, bpm: 110, text: '保持臀桥姿势，屁股离开地面，双腿间距50cm，跟着节奏撸动牛子，骚狗保持住！' },
+        { time: 100, bpm: 95, text: '使用绳子扎住牛牛和蛋蛋根部，或者使用锁精环，感受牛子完全充血的感觉，跟着节奏撸动牛子，硬到爆炸，时刻血液循环，注意安全；' },
+        { time: 300, bpm: 120, text: '使用手机录制视频，直至边缘状态1次，最多5分钟，时间到还没边缘请点击放弃任务接受惩罚。' },
+        { time: 30, bpm: 60, text: '使用四个手指的手背部位跟着节奏用力抽打龟头，Azapp希望听到清脆的响声和低吟~。' },
+        { time: 100, bpm: 150, text: '拇指和中指撑开乳晕，食指跟着节奏挑逗乳头，乳头不敏感的骚狗可夹上夹子跟着节奏拉扯乳头。' },
+        { time: 60, bpm: 80, text: '使用手心进行龟头责，跟着节奏一个节拍摩擦一圈。可以使用口水作为润滑，Azapp更建议使用马眼分泌的淫液！龟头责结束舔一舔手心吧，骚狗。' },
+        { time: 120, bpm: 120, text: '使用今天或昨天穿过的袜子，一只套在牛牛上，一只叼在嘴里，跟着节奏边缘1次。' },
+        { time: 180, bpm: 60, text: '躺床上，双腿打开，使用鞋底踩着牛子和蛋蛋，用些力气，跟着节奏前后左右上下摩擦牛子，踩出水来最佳！' },
+        { time: 120, bpm: 60, text: '在坚硬地面上跪下，双手紧扣于背后，使用大腿内侧夹紧你的整根牛子，缓慢来回摩擦，上翘形牛子要努努力！' },
+        { time: 60, bpm: 40, text: '采取扎马步姿势，翻开包皮完全露出龟头，于冠状沟上悬挂衣架，衣架上可放置配重，跟着节奏顶跨，考验骚狗硬度的时候到了！衣撑每掉落一次，使用衣撑抽打蛋蛋10次；' },
+        { time: 75, bpm: 150, text: '纯粹的边缘任务，骚狗，准备好了吗？跟着节奏撸动你的牛子！' },
+        { time: 30, bpm: 180, text: '纯粹的边缘任务，骚狗，准备好了吗？跟着节奏撸动你的牛子！' },
+        { time: 45, bpm: 100, text: '纯粹的边缘任务，骚狗，准备好了吗？跟着节奏撸动你的牛子！' },
+        { time: 240, bpm: 75, text: '纯粹的边缘任务，骚狗，准备好了吗？跟着节奏撸动你的牛子！' },
+        { time: 75, bpm: 150, text: '纯粹的边缘任务，骚狗，准备好了吗？跟着节奏撸动你的牛子！' },
+        { time: 30, bpm: 180, text: '纯粹的边缘任务，骚狗，准备好了吗？跟着节奏撸动你的牛子！' },
+        { time: 45, bpm: 100, text: '纯粹的边缘任务，骚狗，准备好了吗？跟着节奏撸动你的牛子！' },
+        { time: 240, bpm: 75, text: '纯粹的边缘任务，骚狗，准备好了吗？跟着节奏撸动你的牛子！' },
+        { time: 75, bpm: 150, text: '纯粹的边缘任务，骚狗，准备好了吗？跟着节奏撸动你的牛子！' },
+        { time: 30, bpm: 180, text: '纯粹的边缘任务，骚狗，准备好了吗？跟着节奏撸动你的牛子！' },
+        { time: 45, bpm: 100, text: '纯粹的边缘任务，骚狗，准备好了吗？跟着节奏撸动你的牛子！' },
+        { time: 240, bpm: 75, text: '纯粹的边缘任务，骚狗，准备好了吗？跟着节奏撸动你的牛子！' },
+        { time: 110, bpm: 85, text: '骚狗的牛子硬起来了吗？反手握住牛子用力气把牛子最大限度往下压，跟着节奏开始撸，有点像奶牛挤奶；' },
+        { time: 30, bpm: 140, text: '快速龟头责准备好了吗？吐一口口水在手心，左手握住牛子，右手完全握住龟头，跟着节奏随意摩擦，不可以松手，坚持住！' },
+        { time: 110, bpm: 95, text: '小骚狗穿好你的内裤，然后隔着内裤跟着节奏撸！' },
+        { time: 80, bpm: 100, text: '双手交替，可以使用一些润滑物品，从龟头往下撸到根部后松手，重新从龟头开始.' },
+        { time: 120, bpm: 120, text: '使用虎口上来来回刮蹭冠状沟，闭上狗嘴，不许呻吟！' },
+        { time: 100, bpm: 60, text: '把腿呈M型坐在床上，然后右手把牛牛按在床上，左手玩弄左右乳头，前后顶动胯部日手，跟好节奏！' },
+        { time: 60, bpm: 120, text: '骚狗！录制视频，跪爬在床上，学习公狗撒尿的姿势，抬起一条腿，跟着节奏撸，结束后观看一遍自己发骚的样子；！' },
+        { time: 60, bpm: 40, text: '用所能承受的最大力气握住牛牛和蛋蛋，缓慢的撸~' },
+        { time: 300, bpm: 145, text: '准备成为忍耐大师了吗，请在5分钟内挑战最多次数的边缘行为，每达到一次边缘后可休息10秒，向主人或Azapp报告你的成就！。' },
+        { time: 120, bpm: 0, text: '左手虎口握住蛋蛋根部，右手用力弹蛋蛋20次，体验一下酸酸涨涨的感觉！' },
+        { time: 300, bpm: 0, text: 'Azapp身体检查，向作者@Azapp或你的主人发目前牛子照，如果没有主人也联系不到XP君，那么小可怜，请立即边缘3次' },
+        { time: 300, bpm: 100, text: '撸至最硬时停手跪下，双手抱头跟着节奏扭动屁股，直至完全软下来（限时），我喜欢你与求不得的样子，时间结束后还未软下请放弃任务接受惩罚。' },
+        { time: 120, bpm: 150, text: '边缘间歇运动，跟着节奏，撸15个节拍，停止3个节拍，直至时间结束或到达边缘状态。' },
+        { time: 60, bpm: 125, text: '侧卧姿势，抬起一条腿，绷紧腿部肌肉，跟好节奏撸动你的牛子，不许休息，一次性完成。' },
+        { time: 120, bpm: 0, text: '用力挤压尿道，把流出的液体放进嘴里品尝，小骚狗的淫液是什么味道？' },
+        { time: 240, bpm: 0, text: '立马喝下500毫升水，游戏期间小骚狗想撒尿的话，需要边缘2次才可以获得60秒排尿机会，也可以跪着请求主人或Azapp允许你排尿。' },
+        { time: 60, bpm: 100, text: '躺床上双腿弯曲打开，呈《》样子，肌肉绷紧，一手玩蛋蛋，一手撸牛子' },
+        { time: 120, bpm: 120, text: '十指交叉，牛子从虎口处露出，用力挤压，上下撸牛子' },
+        { time: 90, bpm: 110, text: '将牛子和蛋蛋放在桌面上，双手叠加按在牛子上，跟上节奏，适当用力前后顶胯！' },
+        { time: 120, bpm: 100, text: '取一双今日穿过的袜子，塞入嘴中，确保不妨碍呼吸但能感受到气味。右手跟着节奏对冠状沟进行环形摩擦，力度适中。左手交替捏住左右乳头，每30秒切换一次，捏力足以引起轻微刺痛。' },
+        { time: 60, bpm: 180, text: '使用干的卫生纸充分擦拭龟头，保持龟头部位干燥，左手用力握住牛子中段，保证龟头充分充血，使用右手大拇指跟着节奏快速轻轻拨弄包茎系带，或许可以体验不一样的敏感；' },
+        { time: 90, bpm: 90, text: '使用牙刷，在龟头和冠状沟附近挤上少量牙膏，跟着节奏清洁龟头，清洗干净；' },
+        { time: 180, bpm: 0, text: '跪在地上，龟头上放置一枚硬币保持不掉落，每掉落一次使用硬币边缘刮蹭龟头顶部一次，计时结束后自行惩罚' },
+        { time: 120, bpm: 100, text: '拧螺丝：左手固定住牛牛，右手大拇指和食指虎口握住冠状沟，来回拧螺丝一样玩弄牛子，跟好节奏，不许松手暂停！' },
+        { time: 60, bpm: 120, text: '打开房间门（保证外面是公共空间，带有暴露的刺激感），跪在门口跟着节奏撸牛子' },
+        { time: 90, bpm: 0, text: '打开备忘录，使用龟头触碰屏幕打字“骚狗在游玩阿瑜的堕落之路，汪汪汪”，限时90秒，超时放弃任务接受惩罚' },
+        { time: 60, bpm: 140, text: '将今天穿的脏袜子一支套在牛子上，跟着节奏撸' },
+        { time: 60, bpm: 150, text: '将今天穿的脏袜子，一支塞进嘴里，一支放在鼻子上嗅闻，跟着节奏撸' },
+        { time: 60, bpm: 60, text: '全裸趴在地面上，牛子贴合腹部与地面摩擦，跟着节奏前后扭动；' },
+        { time: 180, bpm: 140, text: '采取扎马步的姿势，正手握住牛子跟着节奏撸' },
+        { time: 120, bpm: 120, text: '将今天穿的内裤，接触牛子的内衬放置在鼻子上深吸，跟着节奏撸' },
+        { time: 60, bpm: 110, text: '左右手交替拍打龟头的包茎系带位置，跟着节奏' },
+        { time: 60, bpm: 110, text: '左右手交替拍打蛋蛋，跟着节奏' },
+        { time: 75, bpm: 60, text: '将鞋子上鞋带解开一部分，捆扎在牛子或蛋蛋根部（尽可能增重），跟随节奏前后顶跨，随时注意血液循环，安全为主！。' },
+        { time: 120, bpm: 140, text: '使用大拇指，按在马眼上，跟随节奏揉捻摩擦，如果流水了请将大拇指放在最终吮吸干净；' },
+        { time: 150, bpm: 90, text: '将两只袜子和内裤叠放，将牛子插入形成的夹层中，左右拉紧两端，跟随节奏前后撸！' },
+        { time: 60, bpm: 120, text: '使用干纸巾，随便揉搓成团，然后按压在龟头上跟着节奏摩擦，龟头上面、系带、左右两侧、马眼、冠状沟都要充分摩擦！' },
+        { time: 60, bpm: 75, text: '双手大拇指和食指中段配合，各捏住一颗睾丸，跟着节奏按压睾丸感受其弹性' },
+        { time: 120, bpm: 135, text: '将袜子套在牛子上，然后套上一支鞋子，双手抱着鞋子跟随节奏撸牛子。' },
+        { time: 120, bpm: 140, text: '躺在地上，屁股紧贴墙面，双腿与地面垂直放置在墙面上，将袜子放置在鼻子和眼睛上，一边嗅闻一边跟着节奏撸，保持住！' },
+        { time: 75, bpm: 135, text: '单手平板支撑，另一只手跟着节奏撸，中间坚持不住可叉掉任务暂停，休息好后点击继续！' },
+        { time: 90, bpm: 95, text: '穿着袜子全裸蹲在地上，用鞋子鞋跟触地，鞋头顶在后穴处，类似于深蹲的姿势，保持鞋子不倒，另一只鞋子放在头上，跟着节奏撸！' },
+    ];
+
+    const TS01_POOL = [
+        { time: 0, bpm: 0, text: '暂未开发，请耐心等候' },
+
+    ];
+
+    const TS02_POOL = [
+        { time: 0, bpm: 0, text: '暂未开发，请耐心等候' },
+
+    ];
+
+    const TS03_POOL = [
+        { time: 0, bpm: 0, text: '暂未开发，请耐心等候' },
+
+    ];
+
+    const TS04_POOL = [
+        { time: 0, bpm: 0, text: '暂未开发，请耐心等候' },
+
+    ];
+
+    const TS05_POOL = [
+        { time: 0, bpm: 0, text: '暂未开发，请耐心等候' },
+
+    ];
+
+    const SPECIAL_POOL_MAP = {
+        1: TS01_POOL,
+        2: TS02_POOL,
+        3: TS03_POOL,
+        4: TS04_POOL,
+        5: TS05_POOL,
+    };
+
+    const SPECIAL_LIB_NAMES = [
+        "TS01/足控模式",      // ID 1
+        "TS02/暴露模式",      // ID 2
+        "TS03/SP模式",        // ID 3
+        "TS04/体训模式",      // ID 4
+        "TS05/主奴调教"       // ID 5
+    ];
+
+    const PUNISHMENT_TEXTS = [ 
+        '使用数据线抽打牛子和蛋蛋各15次', 
+        '【特殊】喝下半杯尿液，撸至视频发给主人或Azapp',
+        '叼着鞋子，裸体做蹲起50次', 
+        '将鼻子和嘴巴贴近鞋内，深呼吸60秒',
+        '【特殊】用舌头将鞋面和鞋子边缘舔一遍',
+        '使用拳头击打蛋蛋20次，声音计数',
+        '跪在地上，面壁3分钟', 
+        '【特殊】发送一张裸体照片给陌生人或Azapp',
+        '超长边缘马拉松，请连续边缘10次，可休息3分钟后继续游戏',
+        '如果目前是春天、秋天、冬天，使用凉水冲洗龟头蛋蛋2分钟，如果是夏天使用冰水，如果没有冰水则使用尿液', 
+        '使用签字笔在龟头上写上完整的Azapp，打上烙印，然后使用大拇指，不借用任何润滑和液体，搓掉字体', 
+        '裸体爬楼3层',
+        '用食用糖或盐，潵在龟头上，用掌心摩擦30秒，清洗干净', 
+        '【特殊】ATM金钱开道，给你认为值得的男性发送8.8元红包作为小惩罚', 
+        '全裸，坐在地面上，蒙上眼睛，拍摄吮吸脚拇指的视频自己观看', 
+        '【特殊】硬物插入肛门活塞运动100次',
+        '用夹子夹住乳头3分钟',
+        '嗅闻袜子3分钟',
+        '嗅闻鞋子3分钟',
+        '裸体抱头跪在地上3分钟',
+        '使用鞋底抽打肛门50次',
+        '使用鞋底抽打蛋蛋50次',
+        '使用鞋底抽打龟头50次',
+        '使用鞋底抽打脸部50次',
+        '骚狗，Azapp赋予你本次自定义惩罚一次！',
+        '网络暴露，在网络社交平台分享自己的牛子照片，至少3人，注意安全！',
+        '立刻购买一份一直想要但是犹豫的小玩具。',
+        '将自己的牛子照片设置为手机屏保或壁纸，保持24小时；',
+    ];
+    
+    const DIAGONAL_SET = new Set([0,6,8,12,16,18,24,30,32,36,40,42,48]);
+    const STORAGE_KEY = 'bingo_opt_v10_fixed';
+
+    const State = {
+        mode: 'standard',
+        grid: new Array(49).fill(0),
+        tasks: [],                
+        currentTaskPool: TASK_POOL, 
+        punishments: [],
+        activeIndex: -1,
+        timerId: null,
+        metroId: null,
+        timerSeconds: 0,
+        bpm: 120,
+        punishMode: false,
+        endlessScore: 0,
+        endlessRound: 1,           
+        endlessTotalCompleted: 0,   
+        endlessTotalPunished: 0,    
+        endlessStart: null,
+        endlessTimer: null,
+        audioCtx: null,
+        pausedTask: null,
+        gameStartTime: null,
+        metroAnimTimeouts: [],
+        lastFocus: null,
+        soundType: 0,  // 0~4
+        specialLibName: '',          
+    };
+
+    const UI = {
+        mainView: document.getElementById('mainView'),
+        gameView: document.getElementById('gameView'),
+        modeItems: document.querySelectorAll('.mode-item'),
+        startGameBtn: document.getElementById('startGameBtn'),
+        backArrowBtn: document.getElementById('backArrowBtn'),
+        backHomeBtn: document.getElementById('backHomeBtn'),
+        gridContainer: document.getElementById('gridContainer'),
+        randomStartBtn: document.getElementById('randomStartBtn'),
+        saveProgressBtn: document.getElementById('saveProgressBtn'),
+        continueTaskBtn: document.getElementById('continueTaskBtn'),
+        endChallengeBtn: document.getElementById('endChallengeBtn'),
+        gameModeLabel: document.getElementById('gameModeLabel'),
+        statsRow: document.getElementById('statsRow'),
+        statRound: document.getElementById('statRound'),
+        statScore: document.getElementById('statScore'),
+        statTime: document.getElementById('statTime'),
+        modalOverlay: document.getElementById('taskModal'),
+        closeModalBtn: document.getElementById('closeModalBtn'),
+        modalTaskDesc: document.getElementById('modalTaskDesc'),
+        actionPrimaryBtn: document.getElementById('actionPrimaryBtn'),
+        actionPunishBtn: document.getElementById('actionPunishBtn'),
+        loaderOverlay: document.getElementById('loaderOverlay'),
+        loadProgress: document.getElementById('loadProgress'),
+        loaderText: document.getElementById('loaderText'),
+        combinedTimer: document.getElementById('combinedTimer'),
+        combinedBPM: document.getElementById('combinedBPM'),
+        waveBars: Array.from(document.querySelectorAll('.wave-bar')),
+        beatFillInner: document.getElementById('beatFillInner'),
+        rippleContainer: document.getElementById('rippleContainer'),
+        infoModal: document.getElementById('infoModal'),
+        infoModalTitle: document.getElementById('infoModalTitle'),
+        infoModalContent: document.getElementById('infoModalContent'),
+        closeInfoBtn: document.getElementById('closeInfoBtn'),
+        infoConfirmBtn: document.getElementById('infoConfirmBtn'),
+        summaryModal: document.getElementById('summaryModal'),
+        closeSummaryBtn: document.getElementById('closeSummaryBtn'),
+        summaryContent: document.getElementById('summaryContent'),
+        summaryConfirm: document.getElementById('summaryConfirm'),
+        soundSelectBtn: document.getElementById('soundSelectBtn'),
+        confirmModal: document.getElementById('confirmModal'),
+        confirmModalTitle: document.getElementById('confirmModalTitle'),
+        confirmModalContent: document.getElementById('confirmModalContent'),
+        closeConfirmBtn: document.getElementById('closeConfirmBtn'),
+        confirmCancelBtn: document.getElementById('confirmCancelBtn'),
+        confirmOkBtn: document.getElementById('confirmOkBtn'),
+        cells: [],
+    };
+
+    const debouncedSave = Utils.debounce(() => Storage.save(), 600);
+
+    // ---------- 辅助函数 ----------
+    function updateUIModeLabel() {
+        if (State.mode === 'standard') UI.gameModeLabel.innerText = '标准模式';
+        else if (State.mode === 'endless') UI.gameModeLabel.innerText = '无尽挑战';
+        else if (State.mode === 'special') UI.gameModeLabel.innerText = State.specialLibName || '特殊模式';
+        else UI.gameModeLabel.innerText = '特殊模式';
+    }
+
+    function updateEndlessUI() {
+        if (State.mode === 'endless') {
+            UI.statsRow.style.display = 'flex';
+            UI.statRound.innerHTML = `<i class="fas fa-redo-alt" style="margin-right:2px;"></i> 轮次 <span class="numeric round-value">${State.endlessRound}</span>`;
+            UI.statScore.innerHTML = `<i class="fas fa-star" style="margin-right:2px;"></i> 积分 <span class="numeric score-value">${State.endlessScore}</span>`;
+            if (State.endlessStart) {
+                const elapsed = Math.floor((Date.now() - State.endlessStart) / 1000);
+                const remaining = 3 * 3600 - elapsed;
+                UI.statTime.innerHTML = `<i class="fas fa-hourglass-half" style="margin-right:2px;"></i> 剩余 <span class="numeric time-value">${remaining>0?Utils.formatHHMMSS(remaining):'0:00:00'}</span>`;
+            } else UI.statTime.innerHTML = `<i class="fas fa-hourglass-half" style="margin-right:2px;"></i> 剩余 <span class="numeric time-value">3:00:00</span>`;
+        } else {
+            UI.statsRow.style.display = 'none';
+        }
+    }
+
+    const GridManager = {
+        init() {
+            UI.gridContainer.innerHTML = '';
+            UI.cells = [];
+            for (let i = 0; i < 49; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'cell';
+                if (DIAGONAL_SET.has(i)) cell.classList.add('diagonal-highlight');
+                cell.dataset.index = i;
+                cell.textContent = i + 1;
+                cell.setAttribute('role', 'gridcell');
+                cell.setAttribute('tabindex', '-1');
+                UI.gridContainer.appendChild(cell);
+                UI.cells.push(cell);
+            }
+        },
+        refresh() {
+            State.grid.forEach((val, idx) => {
+                const cell = UI.cells[idx];
+                if (!cell) return;
+                cell.classList.remove('completed', 'punished');
+                if (val === 1) cell.classList.add('completed');
+                else if (val === 2) cell.classList.add('punished');
+            });
+        },
+        celebrateDiagonal() {
+            UI.cells.forEach(cell => {
+                if (DIAGONAL_SET.has(parseInt(cell.dataset.index))) cell.classList.add('celebrate');
+            });
+            setTimeout(() => UI.cells.forEach(c => c.classList.remove('celebrate')), 1200);
+        },
+        isFull() { return State.grid.every(v => v !== 0); }
+    };
+
+    // 弹窗管理器
+    const Modal = {
+        info(title, content) {
+            UI.infoModalTitle.innerHTML = `<i class="fas fa-info-circle" style="margin-right:8px;"></i> ${title}`;
+            UI.infoModalContent.innerHTML = content;
+            UI.infoModal.style.display = 'flex';
+        },
+        confirm(text, onOk, onCancel) {
+            UI.confirmModalContent.innerText = text;
+            UI.confirmModal.style.display = 'flex';
+            const okHandler = () => {
+                UI.confirmModal.style.display = 'none';
+                onOk && onOk();
+                cleanup();
+            };
+            const cancelHandler = () => {
+                UI.confirmModal.style.display = 'none';
+                onCancel && onCancel();
+                cleanup();
+            };
+            const closeHandler = () => {
+                UI.confirmModal.style.display = 'none';
+                onCancel && onCancel();
+                cleanup();
+            };
+            const cleanup = () => {
+                UI.confirmOkBtn.removeEventListener('click', okHandler);
+                UI.confirmCancelBtn.removeEventListener('click', cancelHandler);
+                UI.closeConfirmBtn.removeEventListener('click', closeHandler);
+            };
+            UI.confirmOkBtn.addEventListener('click', okHandler);
+            UI.confirmCancelBtn.addEventListener('click', cancelHandler);
+            UI.closeConfirmBtn.addEventListener('click', closeHandler);
+        },
+        openTask(index, resumeData) {
+            if (State.grid[index] !== 0) return;
+            State.lastFocus = document.activeElement;
+            State.activeIndex = index;
+            if (resumeData) {
+                State.timerSeconds = resumeData.timeLeft;
+                State.bpm = resumeData.bpm;
+                State.punishMode = resumeData.punishMode;
+            } else {
+                const task = State.tasks[index];
+                if (!task) { Modal.info('错误','任务数据异常'); return; }
+                State.timerSeconds = task.time;
+                State.bpm = task.bpm;
+                State.punishMode = false;
+            }
+            UI.combinedTimer.innerText = Utils.formatTime(State.timerSeconds);
+            UI.combinedBPM.innerText = State.bpm;
+            UI.modalTaskDesc.innerText = State.tasks[index]?.text || '未知任务';
+
+            if (State.punishMode) {
+                UI.actionPrimaryBtn.innerHTML = '<i class="fas fa-check"></i> 完成惩罚';
+                UI.actionPrimaryBtn.classList.add('success');
+            } else {
+                UI.actionPrimaryBtn.innerHTML = State.timerSeconds <= 0 ? '<i class="fas fa-check"></i> 完成任务' : '<i class="fas fa-play"></i> 开始执行';
+                UI.actionPrimaryBtn.classList.remove('success');
+            }
+            UI.modalOverlay.style.display = 'flex';
+            TimerManager.stopTaskTimers();
+            UI.beatFillInner.style.width = '0%';
+            UI.waveBars.forEach((bar, i) => bar.style.height = (20 + i*10) + '%');
+            setTimeout(() => UI.actionPrimaryBtn.focus(), 100);
+        },
+        closeTask() {
+            UI.modalOverlay.style.display = 'none';
+            if (State.activeIndex !== -1 && State.grid[State.activeIndex] === 0) {
+                State.pausedTask = { index: State.activeIndex, timeLeft: State.timerSeconds, bpm: State.bpm, punishMode: State.punishMode };
+                debouncedSave();
+            }
+            TimerManager.stopTaskTimers();
+            if (State.lastFocus) State.lastFocus.focus();
+        },
+        showSummary(completed, punished, totalSec, avgBpm, round, totalCompleted, totalPunished) {
+            const dateStr = new Date().toLocaleString('zh-CN', {hour12:false});
+            const isEndless = State.mode === 'endless';
+            UI.summaryContent.innerHTML = `
+                <div class="ticket-style">
+                    ${isEndless ? `<p><span>🏁 无尽挑战结束</span> <span>轮次 ${State.endlessRound}</span></p>` : `<p><span>🎬 对角线完成</span> <span>${completed}/${DIAGONAL_SET.size}</span></p>`}
+                    ${isEndless ? `<p><span>💎 总积分</span> <span>${State.endlessScore}</span></p>` : ''}
+                    <p><span>✅ 完成任务</span> <span>${isEndless ? State.endlessTotalCompleted : State.grid.filter(v=>v===1).length}</span></p>
+                    <p><span>😈 惩罚次数</span> <span>${isEndless ? State.endlessTotalPunished : State.grid.filter(v=>v===2).length}</span></p>
+                    <p><span>⏱️ 总用时</span> <span>${Utils.formatTime(totalSec)}</span></p>
+                    <p><span>📊 平均BPM</span> <span>${avgBpm}</span></p>
+                    <p><span>📅 时间戳</span> <span>${dateStr}</span></p>
+                    <div class="stamp">✧ 认证 by Azapp ✧</div>
+                </div>
+            `;
+            UI.summaryModal.style.display = 'flex';
+            AudioManager.playSceneSound('victory');
+        },
+        showEndlessSummary(reason) {
+            const totalSec = State.endlessStart ? Math.floor((Date.now() - State.endlessStart)/1000) : 0;
+            UI.summaryContent.innerHTML = `<div class="ticket-style"><p><span>🏁 ${reason}</span></p><p><span>💎 积分</span> <span>${State.endlessScore}</span></p><p><span>🔁 轮次</span> <span>${State.endlessRound}</span></p><p><span>✅ 完成任务</span> <span>${State.endlessTotalCompleted}</span></p><p><span>😈 惩罚</span> <span>${State.endlessTotalPunished}</span></p><p><span>⏱️ 时长</span> <span>${Utils.formatTime(totalSec)}</span></p><div class="stamp">✧ 认证 by Azapp ✧</div></div>`;
+            UI.summaryModal.style.display = 'flex';
+            GameLogic.finishEndless();
+        },
+        showLibSelector() {
+            let html = '<div class="lib-selector">';
+            for (let id = 1; id <= 5; id++) {
+                const pool = SPECIAL_POOL_MAP[id];
+                const count = pool.length;
+                html += `<div class="lib-btn" data-lib-id="${id}">${SPECIAL_LIB_NAMES[id-1]} <small>🔹 ${count}条 (独立库)</small></div>`;
+            }
+            html += '</div>';
+            Modal.info('选择特殊任务库', html);
+            document.querySelectorAll('.lib-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const libId = parseInt(e.currentTarget.dataset.libId);
+                    const pool = SPECIAL_POOL_MAP[libId];
+                    if (!pool || pool.length === 0) {
+                        alert('该任务库意外为空');
+                        return;
+                    }
+                    const hasProgress = State.grid.some(v => v !== 0) || State.pausedTask !== null;
+                    const startSpecial = () => {
+                        UI.infoModal.style.display = 'none';
+                        startGameWithTasks(pool, 'special', SPECIAL_LIB_NAMES[libId-1]);
+                    };
+                    if (hasProgress) {
+                        Modal.confirm('当前有进行中的进度，开始新特殊模式会覆盖，确定吗？', startSpecial, ()=>{});
+                    } else {
+                        startSpecial();
+                    }
+                });
+            });
+        }
+    };
+
+    const AudioManager = {
+        getContext() {
+            if (State.audioCtx) return State.audioCtx;
+            try {
+                State.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            } catch (e) { console.warn('Web Audio API 不支持', e); }
+            return State.audioCtx;
+        },
+        resumeContext() {
+            const ctx = AudioManager.getContext();
+            if (ctx && ctx.state === 'suspended') {
+                ctx.resume().catch(() => {});
+            }
+        },
+        playTick() {
+            const ctx = AudioManager.getContext();
+            if (!ctx || ctx.state === 'closed') return;
+            if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+            try {
+                const now = ctx.currentTime;
+                const type = State.soundType;
+                AudioManager._playSound(now, type, 0.1, 0.1);
+            } catch (e) {}
+        },
+        playSceneSound(scene) {
+            const ctx = AudioManager.getContext();
+            if (!ctx || ctx.state === 'closed') return;
+            if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+            try {
+                const now = ctx.currentTime;
+                let type, duration = 0.25;
+                switch(scene) {
+                    case 'random': type = 0; duration = 0.15; break;
+                    case 'taskStart': type = 1; duration = 0.2; break;
+                    case 'complete': type = 2; duration = 0.2; break;
+                    case 'punish': type = 3; duration = 0.4; break;  
+                    case 'victory': type = 4; duration = 0.8; break; 
+                    default: type = 0;
+                }
+                AudioManager._playSound(now, type, 0.15, duration);
+            } catch (e) {}
+        },
+        _playSound(now, type, gainValue, duration) {
+            const ctx = State.audioCtx;
+            if (!ctx) return;
+            if (type === 0) { 
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.frequency.value = 880;
+                osc.type = 'sine';
+                gain.gain.setValueAtTime(gainValue, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                osc.start(now); osc.stop(now + duration);
+            } else if (type === 1) { 
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.frequency.value = 360;
+                osc.type = 'triangle';
+                gain.gain.setValueAtTime(gainValue, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                osc.start(now); osc.stop(now + duration);
+            } else if (type === 2) { 
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.frequency.setValueAtTime(800, now);
+                osc.frequency.exponentialRampToValueAtTime(1200, now + duration*0.3);
+                osc.type = 'sine';
+                gain.gain.setValueAtTime(gainValue, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                osc.start(now); osc.stop(now + duration);
+            } else if (type === 3) { 
+                const osc1 = ctx.createOscillator();
+                const osc2 = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc1.connect(gain); osc2.connect(gain); gain.connect(ctx.destination);
+                osc1.frequency.setValueAtTime(880, now);
+                osc1.frequency.exponentialRampToValueAtTime(220, now + duration);
+                osc2.frequency.setValueAtTime(882, now);
+                osc2.frequency.exponentialRampToValueAtTime(222, now + duration);
+                osc1.type = osc2.type = 'sawtooth';
+                gain.gain.setValueAtTime(gainValue, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                osc1.start(now); osc2.start(now);
+                osc1.stop(now + duration); osc2.stop(now + duration);
+            } else { 
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, now);      
+                osc.frequency.setValueAtTime(659.25, now + 0.15); 
+                osc.frequency.setValueAtTime(783.99, now + 0.3); 
+                gain.gain.setValueAtTime(gainValue, now);
+                gain.gain.setValueAtTime(gainValue, now + 0.4);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                osc.start(now); osc.stop(now + duration);
+            }
+        },
+        suspend() { if (State.audioCtx && State.audioCtx.state === 'running') State.audioCtx.suspend(); },
+        close() { if (State.audioCtx && State.audioCtx.state !== 'closed') { State.audioCtx.close(); State.audioCtx = null; } }
+    };
+
+    const MetronomeAnim = {
+        ripple() { const c = document.createElement('div'); c.className = 'pulse-circle'; UI.rippleContainer.appendChild(c); setTimeout(() => c.remove(), 1000); },
+        waveBars() { UI.waveBars.forEach((bar,i)=>{ let t=setTimeout(()=>{ bar.style.height=(50+Math.random()*40)+'%'; setTimeout(()=>bar.style.height=(20+i*10)+'%',120); },i*30); State.metroAnimTimeouts.push(t); }); },
+        beatFill() { if (State.bpm<=0) return; const half=30000/State.bpm; UI.beatFillInner.style.transition=`width ${half}ms linear`; UI.beatFillInner.style.width='100%'; let t=setTimeout(()=>{ UI.beatFillInner.style.transition=`width ${half}ms linear`; UI.beatFillInner.style.width='0%'; }, half); State.metroAnimTimeouts.push(t); },
+        playTickAndAnimate() { AudioManager.playTick(); MetronomeAnim.ripple(); MetronomeAnim.waveBars(); MetronomeAnim.beatFill(); },
+        start() { 
+            MetronomeAnim.stop();
+            if (State.bpm<=0) return; 
+            const intervalMs = 60000/State.bpm; 
+            MetronomeAnim.playTickAndAnimate(); 
+            State.metroId = setInterval(()=>MetronomeAnim.playTickAndAnimate(), intervalMs); 
+        },
+        stop() { 
+            if (State.metroId) { clearInterval(State.metroId); State.metroId=null; } 
+            State.metroAnimTimeouts.forEach(t=>clearTimeout(t)); 
+            State.metroAnimTimeouts=[]; 
+        }
+    };
+
+    const TimerManager = {
+        stopAll() { 
+            if (State.timerId) { clearInterval(State.timerId); State.timerId=null; } 
+            if (State.endlessTimer) { clearInterval(State.endlessTimer); State.endlessTimer=null; } 
+            MetronomeAnim.stop(); 
+        },
+        stopTaskTimers() { 
+            if (State.timerId) { clearInterval(State.timerId); State.timerId=null; } 
+            MetronomeAnim.stop(); 
+        }
+    };
+
+    const GameLogic = {
+        generateTasksFromPool(pool) { const expanded = Utils.ensurePoolSize(pool, 49); return Utils.shuffleArray(expanded); },
+        shuffle(taskPool) { State.tasks = GameLogic.generateTasksFromPool(taskPool); State.punishments = [...PUNISHMENT_TEXTS]; },
+        startNewRound() { if (State.mode !== 'endless') return; State.endlessRound++; State.grid.fill(0); State.tasks = GameLogic.generateTasksFromPool(State.currentTaskPool); GridManager.refresh(); updateEndlessUI(); debouncedSave(); },
+        updateScoreUI() { updateEndlessUI(); },
+        startEndlessTimer() {
+            if (State.mode !== 'endless') return;
+            if (State.endlessTimer) clearInterval(State.endlessTimer);
+            State.endlessStart = Date.now();
+            UI.endChallengeBtn.style.display = 'block';
+            State.endlessTimer = setInterval(() => {
+                if (!State.endlessStart) return;
+                const elapsed = Math.floor((Date.now() - State.endlessStart) / 1000);
+                const remaining = 3 * 3600 - elapsed;
+                if (remaining <= 0) { UI.statTime.innerHTML = `<i class="fas fa-hourglass-half" style="margin-right:2px;"></i> 剩余 <span class="numeric time-value">0:00:00</span>`; Modal.showEndlessSummary('时间耗尽'); GameLogic.finishEndless(); }
+                else { UI.statTime.innerHTML = `<i class="fas fa-hourglass-half" style="margin-right:2px;"></i> 剩余 <span class="numeric time-value">${Utils.formatHHMMSS(remaining)}</span>`; }
+            }, 1000);
+        },
+        finishEndless() { if (State.endlessTimer) clearInterval(State.endlessTimer); State.endlessTimer = null; UI.endChallengeBtn.style.display = 'none'; },
+        checkStandardWin() { 
+            if (State.mode !== 'standard' && State.mode !== 'special') return false; 
+            let completed = 0, punished = 0; 
+            for (let idx of DIAGONAL_SET) { if (State.grid[idx] === 1) completed++; else if (State.grid[idx] === 2) punished++; } 
+            if (completed + punished === DIAGONAL_SET.size) { 
+                GridManager.celebrateDiagonal(); 
+                const punishedCount = State.grid.filter(v=>v===2).length; 
+                const avgBpm = State.tasks.length ? Math.floor(State.tasks.reduce((acc,t)=>acc+t.bpm,0)/State.tasks.length) : 0; 
+                const elapsed = State.gameStartTime ? Math.floor((Date.now()-State.gameStartTime)/1000) : 0; 
+                Modal.showSummary(completed, punishedCount, elapsed, avgBpm, 1, State.grid.filter(v=>v===1).length, State.grid.filter(v=>v===2).length); 
+                return true; 
+            } 
+            return false; 
+        },
+        completeCurrentTask(isPunish) { 
+            if (State.activeIndex === -1) return; 
+            const idx = State.activeIndex; 
+            if (State.grid[idx] !== 0) return;
+            State.grid[idx] = isPunish ? 2 : 1; 
+            if (State.mode === 'endless') { 
+                if (isPunish) { 
+                    State.endlessTotalPunished++; 
+                    State.endlessScore += 30 + Math.floor(State.endlessTotalPunished * 0.5); 
+                } else { 
+                    State.endlessTotalCompleted++; 
+                    State.endlessScore += 60 + Math.floor(State.endlessTotalCompleted * 0.3); 
+                } 
+                GameLogic.updateScoreUI(); 
+                if (GridManager.isFull()) GameLogic.startNewRound(); 
+            } 
+            GridManager.refresh(); 
+            GameLogic.checkStandardWin(); 
+            State.activeIndex = -1; 
+            State.pausedTask = null; 
+            Modal.closeTask(); 
+            debouncedSave(); 
+            AudioManager.playSceneSound(isPunish ? 'punish' : 'complete');
+        }
+    };
+
+    function startGameWithTasks(taskArray, mode, modeDisplayName) {
+        AudioManager.getContext();
+        AudioManager.resumeContext(); 
+        State.mode = mode;
+        State.currentTaskPool = taskArray;
+        GameLogic.shuffle(taskArray);
+        State.grid.fill(0);
+        State.activeIndex = -1; State.pausedTask = null; 
+        State.endlessScore = 0; State.endlessRound = 1; 
+        State.endlessTotalCompleted = 0; State.endlessTotalPunished = 0;
+        State.gameStartTime = Date.now();
+        State.specialLibName = (mode === 'special') ? modeDisplayName : '';
+        TimerManager.stopAll();
+        updateEndlessUI();
+        updateUIModeLabel();
+        UI.mainView.style.display = 'none'; UI.gameView.style.display = 'flex';
+        UI.loaderOverlay.style.display = 'flex'; UI.loaderText.innerText = '构建网格...';
+        let progress = 0;
+        const loadInterval = setInterval(() => {
+            progress += 2; UI.loadProgress.style.width = progress + '%';
+            if (progress >= 100) {
+                clearInterval(loadInterval); UI.loaderOverlay.style.display = 'none';
+                GridManager.init();
+                GridManager.refresh();
+                if (State.mode === 'endless') GameLogic.startEndlessTimer();
+            }
+        }, 30);
+        debouncedSave();
+    }
+
+    const Storage = {
+        save() { 
+            const data = { 
+                grid:State.grid, 
+                mode:State.mode, 
+                tasks:State.tasks, 
+                currentTaskPool:State.currentTaskPool, 
+                punishments:State.punishments, 
+                endlessScore:State.endlessScore, 
+                endlessRound:State.endlessRound, 
+                endlessTotalCompleted:State.endlessTotalCompleted, 
+                endlessTotalPunished:State.endlessTotalPunished, 
+                endlessStart:State.endlessStart, 
+                pausedTask:State.pausedTask, 
+                gameStartTime:State.gameStartTime, 
+                soundType:State.soundType, 
+                specialLibName:State.specialLibName 
+            }; 
+            localStorage.setItem(STORAGE_KEY, Utils.encrypt(data)); 
+        },
+        load() { 
+            const saved = localStorage.getItem(STORAGE_KEY); 
+            if (saved) { 
+                const data = Utils.decrypt(saved); 
+                if (data) { 
+                    State.tasks = data.tasks || [];
+                    State.grid = data.grid || new Array(49).fill(0);
+                    State.mode = data.mode || 'standard';
+                    State.currentTaskPool = data.currentTaskPool || TASK_POOL;
+                    State.punishments = data.punishments || [...PUNISHMENT_TEXTS];
+                    State.endlessScore = data.endlessScore || 0;
+                    State.endlessRound = data.endlessRound || 1;
+                    State.endlessTotalCompleted = data.endlessTotalCompleted || 0;
+                    State.endlessTotalPunished = data.endlessTotalPunished || 0;
+                    State.endlessStart = data.endlessStart || null;
+                    State.pausedTask = data.pausedTask || null;
+                    State.gameStartTime = data.gameStartTime || null;
+                    State.soundType = data.soundType || 0;
+                    State.specialLibName = data.specialLibName || '';
+
+                    if (!State.tasks || State.tasks.length !== 49) {
+                        State.tasks = GameLogic.generateTasksFromPool(State.currentTaskPool || TASK_POOL);
+                    }
+                    if (!State.grid || State.grid.length !== 49) {
+                        State.grid = new Array(49).fill(0);
+                    }
+                } else GameLogic.shuffle(TASK_POOL); 
+            } else GameLogic.shuffle(TASK_POOL); 
+            GridManager.init(); 
+            GridManager.refresh(); 
+            updateEndlessUI(); 
+            updateUIModeLabel(); 
+            if (State.endlessStart) GameLogic.startEndlessTimer(); 
+        },
+        reset() { 
+            Modal.confirm('重置所有进度？', ()=>{ 
+                UI.loaderOverlay.style.display='flex'; 
+                UI.loaderText.innerText='重置空间中...'; 
+                let p=0; 
+                const i=setInterval(()=>{ 
+                    p+=10; 
+                    UI.loadProgress.style.width=p+'%'; 
+                    if(p>=100){ 
+                        clearInterval(i); 
+                        localStorage.removeItem(STORAGE_KEY); 
+                        location.reload(); 
+                    } 
+                },40); 
+            }); 
+        }
+    };
+
+    const bindEvents = () => {
+        UI.modeItems.forEach(item => { item.addEventListener('click', () => { UI.modeItems.forEach(i=>i.classList.remove('selected')); item.classList.add('selected'); State.mode = item.dataset.mode; }); });
+
+        UI.startGameBtn.addEventListener('click', () => {
+            AudioManager.getContext();
+            AudioManager.resumeContext();
+            const selectedMode = document.querySelector('.mode-item.selected').dataset.mode;
+            if (selectedMode === 'special') { Modal.showLibSelector(); return; }
+            
+            const hasProgress = State.grid.some(v => v !== 0) || State.pausedTask !== null;
+            if (hasProgress) {
+                if (State.mode === selectedMode) {
+                    UI.mainView.style.display = 'none';
+                    UI.gameView.style.display = 'flex';
+                    updateUIModeLabel();
+                    GridManager.init();
+                    GridManager.refresh();
+                    updateEndlessUI();
+                    if (State.mode === 'endless') GameLogic.startEndlessTimer();
+                    return;
+                } else {
+                    Modal.confirm(`当前有进行中的“${State.mode==='standard'?'标准模式':State.mode==='endless'?'无尽挑战':State.specialLibName||'特殊模式'}”进度，开始新“${selectedMode==='standard'?'标准模式':selectedMode==='endless'?'无尽挑战':'特殊模式'}”会覆盖，确定吗？`, () => {
+                        if (selectedMode === 'standard') startGameWithTasks(TASK_POOL, 'standard', '标准模式');
+                        else if (selectedMode === 'endless') startGameWithTasks(TASK_POOL, 'endless', '无尽挑战');
+                    }, () => {});
+                    return;
+                }
+            }
+            
+            if (selectedMode === 'standard') startGameWithTasks(TASK_POOL, 'standard', '标准模式');
+            else if (selectedMode === 'endless') startGameWithTasks(TASK_POOL, 'endless', '无尽挑战');
+        });
+
+        UI.backArrowBtn.addEventListener('click', () => {
+            Modal.confirm('返回主菜单？进度已保存', ()=>{ 
+                Storage.save(); 
+                UI.gameView.style.display='none'; 
+                UI.mainView.style.display='flex'; 
+                TimerManager.stopAll(); 
+                Modal.closeTask(); 
+                GameLogic.finishEndless(); 
+                AudioManager.suspend(); 
+            });
+        });
+        UI.backHomeBtn.addEventListener('click', () => UI.backArrowBtn.click());
+
+        UI.randomStartBtn.addEventListener('click', () => {
+            AudioManager.resumeContext();
+            let available = State.grid.reduce((acc, val, idx) => val === 0 ? acc.concat(idx) : acc, []);
+            if (available.length === 0) {
+                if (State.mode === 'endless') { 
+                    GameLogic.startNewRound(); 
+                    available = State.grid.reduce((acc, val, idx) => val === 0 ? acc.concat(idx) : acc, []);
+                } else { 
+                    Modal.info('提示', '所有格子已完成！'); 
+                    return; 
+                }
+            }
+            AudioManager.playSceneSound('random');
+            const shuffleCount = 12;
+            let count = 0;
+            const interval = setInterval(() => {
+                UI.cells.forEach(c => c.classList.remove('active-lottery'));
+                const rand = available[Math.floor(Math.random() * available.length)];
+                UI.cells[rand].classList.add('active-lottery');
+                count++;
+                if (count >= shuffleCount) {
+                    clearInterval(interval);
+                    const finalIdx = available[Math.floor(Math.random() * available.length)];
+                    UI.cells.forEach(c => c.classList.remove('active-lottery'));
+                    const cellDiv = UI.cells[finalIdx];
+                    cellDiv.classList.add('active-lottery');
+                    setTimeout(() => { 
+                        cellDiv.classList.remove('active-lottery'); 
+                        State.pausedTask = null; 
+                        Modal.openTask(finalIdx); 
+                        debouncedSave(); 
+                    }, 400);
+                }
+            }, 100);
+        });
+
+        UI.saveProgressBtn.addEventListener('click', () => { Storage.save(); Modal.info('进度', '进度已保存'); });
+        UI.continueTaskBtn.addEventListener('click', () => {
+            if (State.pausedTask) { 
+                const { index, timeLeft, bpm, punishMode } = State.pausedTask; 
+                if (State.grid[index] === 0) { 
+                    Modal.openTask(index, { timeLeft, bpm, punishMode }); 
+                    State.pausedTask = null; 
+                    debouncedSave(); 
+                } else { 
+                    Modal.info('提示', '任务已完成'); 
+                    State.pausedTask = null; 
+                } 
+            } else { 
+                Modal.info('提示', '没有暂停的任务'); 
+            }
+        });
+        UI.endChallengeBtn.addEventListener('click', () => { Modal.confirm('提前结束无尽挑战？', ()=>Modal.showEndlessSummary('主动结束')); });
+
+        UI.actionPrimaryBtn.addEventListener('click', () => {
+            if (State.activeIndex === -1) return;
+            if (State.punishMode) { 
+                GameLogic.completeCurrentTask(true); 
+            } else {
+                if (UI.actionPrimaryBtn.innerHTML.includes('开始执行')) {
+                    TimerManager.stopTaskTimers();
+                    AudioManager.playSceneSound('taskStart');
+                    State.timerId = setInterval(() => { 
+                        if (State.timerSeconds <= 0) { 
+                            TimerManager.stopTaskTimers(); 
+                            UI.combinedTimer.innerText = Utils.formatTime(0); 
+                            UI.actionPrimaryBtn.innerHTML = '<i class="fas fa-check"></i> 完成任务'; 
+                            UI.actionPrimaryBtn.classList.remove('success'); 
+                            UI.beatFillInner.style.width = '0%'; 
+                            return; 
+                        } 
+                        State.timerSeconds--; 
+                        UI.combinedTimer.innerText = Utils.formatTime(State.timerSeconds); 
+                    }, 1000);
+                    MetronomeAnim.start();
+                    UI.actionPrimaryBtn.innerHTML = '<i class="fas fa-check"></i> 完成任务';
+                } else if (UI.actionPrimaryBtn.innerHTML.includes('完成任务')) { 
+                    GameLogic.completeCurrentTask(false); 
+                }
+            }
+        });
+
+        UI.actionPunishBtn.addEventListener('click', () => {
+            if (State.activeIndex === -1) return;
+            TimerManager.stopTaskTimers();
+            const randomPunish = State.punishments[Math.floor(Math.random() * State.punishments.length)];
+            UI.modalTaskDesc.innerText = '💢 惩罚：' + randomPunish;
+            UI.combinedTimer.innerText = '00:00'; UI.combinedBPM.innerText = '0';
+            UI.actionPrimaryBtn.innerHTML = '<i class="fas fa-check"></i> 完成惩罚'; UI.actionPrimaryBtn.classList.add('success');
+            State.punishMode = true; State.pausedTask = null; UI.beatFillInner.style.width = '0%';
+            AudioManager.playSceneSound('punish');
+            debouncedSave();
+        });
+
+        UI.closeModalBtn.addEventListener('click', Modal.closeTask);
+        UI.modalOverlay.addEventListener('click', (e) => { if (e.target === UI.modalOverlay) Modal.closeTask(); });
+
+        UI.closeInfoBtn.addEventListener('click', () => UI.infoModal.style.display = 'none');
+        UI.infoConfirmBtn.addEventListener('click', () => UI.infoModal.style.display = 'none');
+        UI.infoModal.addEventListener('click', (e) => { if (e.target === UI.infoModal) UI.infoModal.style.display = 'none'; });
+
+        UI.closeSummaryBtn.addEventListener('click', () => UI.summaryModal.style.display = 'none');
+        UI.summaryConfirm.addEventListener('click', () => UI.summaryModal.style.display = 'none');
+        UI.summaryModal.addEventListener('click', (e) => { if (e.target === UI.summaryModal) UI.summaryModal.style.display = 'none'; });
+
+        UI.soundSelectBtn.addEventListener('click', () => {
+            const sounds = ['🎵 经典滴答', '🔔 木鱼敲击', '⚡ 电子脉冲', '💎 水晶音', '🥁 轻快鼓点'];
+            let html = '<div class="lib-selector">';
+            sounds.forEach((name, idx) => { html += `<div class="lib-btn" data-sound="${idx}"><i class="fas fa-music" style="margin-right:8px;"></i>${name}</div>`; });
+            html += '</div>';
+            Modal.info('选择节拍器音色', html);
+            document.querySelectorAll('.lib-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => { const idx = parseInt(e.currentTarget.dataset.sound); State.soundType = idx; UI.infoModal.style.display = 'none'; debouncedSave(); });
+            });
+        });
+
+        document.getElementById('gameRulesBtn').addEventListener('click', () => {
+            Modal.info('📖 游戏说明', `
+                <div style="padding:8px 0;">
+                    <p><strong><i class="fas fa-bullseye" style="color:var(--accent-orange);"></i> 目标</strong><br>
+                    • 标准/特殊：完成对角线所有格子。<br>
+                    • 无尽挑战：3小时无尽格子积分赛。</p>
+                    <p style="margin-top:12px;"><strong><i class="fas fa-dice" style="color:var(--accent-purple);"></i> 操作</strong><br>
+                    • 点击主界面选取游戏模式。<br>
+                    • 点击主按钮「随机抽取」随机任务。<br>
+                    • 跟随节拍器完成动作，可提前完成。<br>
+                    • 点击「骚狗放弃」接受随机惩罚。<br>
+                    • 点击「继续」可恢复未完成任务。</p>
+                    <p><strong><i class="fas fa-star" style="color:var(--accent-orange);"></i> 积分规则(无尽)</strong><br>
+                    完成任务 +60+（0.3×累计完成）；<br>
+                    完成惩罚 +30+（0.5×累计惩罚）。</p>
+                    <p><strong>🎯 特殊模式</strong><br> 
+                    此模式为特殊性癖任务模式；<br>
+                    等待Azapp逐步写入任务；<br>
+                    如有特殊需求可赏赞定制；</p>
+                </div>
+            `);
+        });
+        document.getElementById('feedbackBtn').addEventListener('click', () => {
+            Modal.info('反馈', '反馈也救不了你，乖乖完成任务才能成为乖狗');
+        });
+        document.getElementById('changelogBtn').addEventListener('click', () => {
+            Modal.info('初版公告 ·2026/07/07', `<ul style="padding-left:20px;"><li>阿瑜的堕落之路重置上线</li><li>目前为初步版本测试使用</li><li>本版本为Azapp特调版本</li><li>感谢你的支持/Azapp</li></ul>`);
+        });
+        document.getElementById('resetGameBtn').addEventListener('click', Storage.reset);
+    };
+
+    bindEvents();
+    Storage.load();
+
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { TimerManager.stopAll(); AudioManager.suspend(); } });
+    window.addEventListener('resize', Utils.debounce(()=>{},100), { passive: true });
+})();
+</script>
+</body>
+</html>
